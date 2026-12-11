@@ -82,3 +82,8 @@ def test_demo_example_is_searchable(tmp_path):
     s.build(progress=lambda *_: None)
     g = s.search(SearchRequest(query=parse("學而時習之"), scopes=("page",)))["page"]
     assert g.total == 1 and "<mark>學而時習之</mark>" in g.hits[0].snippet
+
+
+def test_index_page(cfg, registry):
+    b = client(cfg, registry).get("/").json()
+    assert b["databases"] == ["gz"] and b["interactive_docs"] == "/docs"

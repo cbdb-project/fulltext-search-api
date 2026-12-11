@@ -41,6 +41,22 @@ def create_app(cfg: Config | None = None, registry: Registry | None = None) -> F
     async def _rejected(_: Request, e: Rejected):
         return _err(e.status, e.code, e.message, e.headers)
 
+    @app.get("/")
+    async def index():
+        """Entry point: what this service is and where to go next."""
+        return {
+            "name": "Full-text Search API",
+            "version": __version__,
+            "description": {"en": "Multi-database full-text search for digital books and text collections.",
+                            "zh-Hant": "電子書籍與文本資料庫聯合全文檢索。"},
+            "source_code": "https://github.com/cbdb-project/fulltext-search-api",
+            "interactive_docs": "/docs",
+            "databases": reg.names(),
+            "examples": ["/v1/search?q=學而時習之",
+                         "/v1/search?q=舉人%20知縣&scope=page&limit=5",
+                         "/v1/databases", "/v1/limits"],
+        }
+
     @app.get("/healthz")
     async def healthz():
         return {"status": "ok", "version": __version__}
