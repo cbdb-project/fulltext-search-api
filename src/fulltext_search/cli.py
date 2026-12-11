@@ -29,6 +29,13 @@ def main(argv=None) -> int:
     mc = sub.add_parser("manticore-config", help="print the Manticore source/table blocks for one database")
     mc.add_argument("name")
     mc.add_argument("--data-dir", default="/var/lib/manticore")
+    im = sub.add_parser("import", help="copy one database (books, sections, page text) into a store file")
+    im.add_argument("name", help="a [[sources]] entry to read from, e.g. an upstream reader")
+    im.add_argument("--out", required=True, help="store file to write, e.g. /var/lib/fulltext-search/store/<db>.sqlite")
+    im.add_argument("--origin", default="", help="free text recorded in the store's meta table")
+    cp = sub.add_parser("compare", help="check that two databases hold identical books, sections and pages")
+    cp.add_argument("a")
+    cp.add_argument("b")
     sv = sub.add_parser("serve", help="run the HTTP API (single process: global limits are per process)")
     sv.add_argument("--host", default="127.0.0.1")
     sv.add_argument("--port", type=int, default=8080)
@@ -42,6 +49,18 @@ def main(argv=None) -> int:
             print(f"next: index the page text with Manticore, e.g.\n"
                   f"  sudo -u manticore indexer --rotate {src.engine['table']}")
         return 0
+    if a.cmd == "import":
+        from .store import import_store
+        counts = import_store(_source(cfg, a.name, a.config), a.out, origin=a.origin or a.name)
+        print(f"imported: {counts}")
+        return 0
+    if a.cmd == "compare":
+        from .store import compare
+        diffs = compare(_source(cfg, a.a, a.config), _source(cfg, a.b, a.config))
+        for d in diffs:
+            print("DIFF", d)
+        print("IDENTICAL" if not diffs else f"{len(diffs)} difference(s)")
+        return 0 if not diffs else 1
     if a.cmd == "export-tsv":
         n = _source(cfg, a.name, a.config).export_tsv(sys.stdout)
         print(f"export-tsv: {n} pages", file=sys.stderr)

@@ -43,24 +43,28 @@ max_window     = 1000
 
 # ---- databases -----------------------------------------------------------------------
 # Each [[sources]] block is one searchable database.  `type` is a built-in loader
-# ("gazetteers", "jsonl") or "package.module:Class" for your own (docs/ADDING_A_SOURCE.md).
+# ("store", "jsonl", "gazetteers") or "package.module:Class" for your own (docs/ADDING_A_SOURCE.md).
+# "store" is the normal case: the database's data is the service's own SQLite file, written once by
+# `fulltext-search import` (docs/DEPLOYMENT.md §3).  The running service then needs no other system.
 
 [[sources]]
-type  = "gazetteers"                       # database name users see: gazetteers
-index = "/var/lib/fulltext-search/gazetteers.sqlite"   # catalog (books, sections)
+type  = "store"
+name  = "gazetteers"                       # database name users see
+title = { en = "Local Gazetteers", zh-Hant = "地方志" }
+description = { en = "Digitised Chinese local gazetteers.", zh-Hant = "數位化中國地方志。" }
+aliases = ["gazetteer", "地方志"]
+store = "/var/lib/fulltext-search/store/gazetteers.sqlite"   # the data (books, sections, page text)
+index = "/var/lib/fulltext-search/gazetteers.sqlite"         # catalog index, rebuilt from the store
+# Texts with conditions must say so; both fields are returned with every page:
+# license     = "CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)"
+# attribution = { en = "Required credit line …", zh-Hant = "必須的署名 …" }
+# homepage    = "https://…"
 
 [sources.engine]                           # where page text is searched
 type  = "manticore"                        # or "fts5" (no extra service; small corpora)
 host  = "127.0.0.1"
 port  = 9306
 table = "gazetteers_pages"
-
-[sources.mysql]                            # a READ-ONLY account on the upstream database
-host = "127.0.0.1"
-port = 3306
-user = "fulltext_ro"
-database = "gazetteer"
-password_file = "/etc/fulltext-search/mysql.pw"
 
 # A small second database, entirely local (useful for trying the API):
 # [[sources]]

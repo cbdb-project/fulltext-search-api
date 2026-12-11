@@ -455,8 +455,13 @@ table {t}
         text = self.fetch_page(book_id, page_no)
         if text is None:
             return None
-        return {"db": self.info.name, "book_id": book_id, "book_title": b["title"], "page_no": page_no,
-                "local_page": page_no - (b["min_page"] or page_no) + 1, "text": text}
+        out = {"db": self.info.name, "book_id": book_id, "book_title": b["title"], "page_no": page_no,
+               "local_page": page_no - (b["min_page"] or page_no) + 1, "text": text}
+        if self.info.license:
+            out["license"] = self.info.license
+        if self.info.attribution:
+            out["attribution"] = self.info.attribution
+        return out
 
     def stats(self) -> dict[str, Any]:
         if not self.path.exists():

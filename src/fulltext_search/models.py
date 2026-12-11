@@ -55,10 +55,29 @@ class SourceInfo:
     aliases: list[str] = field(default_factory=list)
     scopes: tuple[str, ...] = ("book", "section", "page")
     homepage: str | None = None
+    license: str | None = None              # e.g. "CC BY-NC-SA 4.0"; shown with every page served
+    attribution: dict[str, str] | None = None  # required credit line, {"en": ..., "zh-Hant": ...}
 
     def as_dict(self) -> dict[str, Any]:
-        return {"name": self.name, "title": self.title, "description": self.description,
-                "aliases": self.aliases, "scopes": list(self.scopes), "homepage": self.homepage}
+        d = {"name": self.name, "title": self.title, "description": self.description,
+             "aliases": self.aliases, "scopes": list(self.scopes), "homepage": self.homepage}
+        if self.license:
+            d["license"] = self.license
+        if self.attribution:
+            d["attribution"] = self.attribution
+        return d
+
+    @classmethod
+    def from_spec(cls, spec: dict[str, Any], **defaults: Any) -> "SourceInfo":
+        """Database description from a ``[[sources]]`` block of the config."""
+        name = spec.get("name") or defaults.get("name")
+        return cls(name=name, title=spec.get("title") or defaults.get("title") or {"en": name},
+                   description=spec.get("description") or defaults.get("description") or {},
+                   aliases=spec.get("aliases", defaults.get("aliases", [])),
+                   scopes=tuple(spec.get("scopes", defaults.get("scopes", ("book", "section", "page")))),
+                   homepage=spec.get("homepage", defaults.get("homepage")),
+                   license=spec.get("license", defaults.get("license")),
+                   attribution=spec.get("attribution", defaults.get("attribution")))
 
 
 class SearchTimeout(Exception):
