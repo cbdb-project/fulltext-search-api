@@ -17,9 +17,7 @@ corpora on modest hardware. The design choices — and the measurements behind t
 ## Highlights
 
 * **Self-contained.** Every database lives in the service's own *store*: one SQLite file holding
-  its books, sections and page text. Data from elsewhere is imported once (`fulltext-search import`,
-  e.g. from an upstream MySQL corpus through a read-only account) and checked page by page
-  (`fulltext-search compare`). After that the running service depends on no other system.
+  its books, sections and page text. The running service depends on no other system.
   Search indexes are derived from the stores and can be rebuilt from them at any time.
 * **Databases are plug-ins.** Stores, a JSONL file, or your own adapter — including remote APIs with a
   completely different shape — plug in through one interface
@@ -147,8 +145,7 @@ License: MIT.
 ### 特點
 
 * **自給自足**。每個資料庫都放在服務自己的「存儲」裡：一個 SQLite 檔，含書目、章節與逐頁全文。
-  外部資料只匯入一次（`fulltext-search import`，例如經唯讀帳號從上游 MySQL 文本庫讀取），並逐頁核對
-  （`fulltext-search compare`）。之後運行中的服務不依賴任何其他系統；檢索索引由存儲衍生，隨時可以重建。
+  運行中的服務不依賴任何其他系統；檢索索引由存儲衍生，隨時可以重建。
 * **資料庫以外掛接入**。存儲、JSONL 檔或自寫的轉接器（包括形態完全不同的遠端 API）都經同一介面接入
   （[docs/ADDING_A_SOURCE.md](docs/ADDING_A_SOURCE.md)），`examples/demo.jsonl` 是最小範例。
 * **授權隨文字一起提供**。資料庫可宣告 `license` 與 `attribution`，兩者會出現在 `/v1/databases` 以及 API 回傳的每一頁中。
