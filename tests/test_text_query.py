@@ -52,3 +52,11 @@ def test_export_tsv_and_manticore_config(tmp_path):
     conf = s.manticore_config(data_dir="/d", tsv_command="cat x")
     assert "table gz_pages" in conf and "path          = /d/gz_pages" in conf and "ngram_len     = 1" in conf
     assert "pages" not in s.stats()          # no page table in the catalog: Manticore holds the text
+
+
+def test_placeholder_strings_are_dropped_from_book_meta():
+    from fulltext_search.sources.base import IndexedSource, clean_value
+    assert clean_value(" NULL ") is None and clean_value("") is None and clean_value("金華") == "金華"
+    row = {"author": "NULL", "period": "清", "year": None, "total_page": 10,
+           "extra": '{"level1": "金華地區", "level2": "NULL", "edition": "none"}'}
+    assert IndexedSource._book_meta(row) == {"period": "清", "total_page": 10, "level1": "金華地區"}

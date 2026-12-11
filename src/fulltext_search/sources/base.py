@@ -75,6 +75,22 @@ def open_index(path: Path, *, readonly: bool, schema: str = "") -> sqlite3.Conne
     return con
 
 
+_NULL_TEXT = {"null", "none", "n/a", "nan"}
+
+
+def is_null_text(v: Any) -> bool:
+    """True for placeholder strings that mean "no value" in upstream data (e.g. a literal 'NULL')."""
+    return isinstance(v, str) and v.strip().lower() in _NULL_TEXT
+
+
+def clean_value(v: Any) -> Any:
+    """Normalise an upstream field: strip text, map '' and placeholder strings to None."""
+    if isinstance(v, str):
+        v = v.strip()
+        return None if not v or is_null_text(v) else v
+    return v
+
+
 def _empty() -> Group:
     return Group()
 
@@ -302,7 +318,7 @@ table {t}
     def _book_meta(r) -> dict[str, Any]:
         m = {"author": r["author"], "period": r["period"], "year": r["year"], "total_page": r["total_page"]}
         m.update(json.loads(r["extra"] or "{}"))
-        return {k: v for k, v in m.items() if v not in (None, "", 0)}
+        return {k: v for k, v in m.items() if v not in (None, "", 0) and not is_null_text(v)}
 
     def _search_section(self, con, req: SearchRequest) -> Group:
         fsql, fargs = self._filter_sql(req.filters)

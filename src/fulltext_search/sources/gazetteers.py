@@ -16,6 +16,7 @@ import pymysql
 
 from ..models import SourceInfo
 from .base import IndexedSource
+from .base import clean_value as _clean
 
 INFO = SourceInfo(
     name="gazetteers",
@@ -57,12 +58,13 @@ class GazetteersSource(IndexedSource):
                 c.execute("SELECT id,name,author,dynasty AS period,book_year,edition,level1,level2,source,total_page,volume "
                           "FROM books ORDER BY id")
                 for r in c.fetchall():
-                    yield {"id": r["id"], "title": r["name"], "author": r["author"] or None,
-                           "period": r["period"] or None, "year": r["book_year"] or None,
+                    r = {k: _clean(v) for k, v in r.items()}
+                    yield {"id": r["id"], "title": r["name"] or r["id"], "author": r["author"],
+                           "period": r["period"], "year": r["book_year"] or None,
                            "edition": r["edition"], "total_page": r["total_page"],
                            "extra_text": " ".join(x for x in (r["level1"], r["level2"], r["volume"]) if x),
-                           "extra": {"source": r["source"], "edition": r["edition"] or None,
-                                     "level1": r["level1"] or None, "level2": r["level2"] or None}}
+                           "extra": {"source": r["source"], "edition": r["edition"],
+                                     "level1": r["level1"], "level2": r["level2"]}}
         finally:
             con.close()
 
