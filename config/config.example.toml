@@ -1,0 +1,71 @@
+# Copy to config/config.toml.  Never put passwords here: use password_file (mode 600) or an
+# environment variable (password_env).
+
+[server]
+# Only requests whose TCP peer is in this list may set X-Forwarded-For (your reverse proxy).
+trusted_proxies = ["127.0.0.1/32", "::1/128"]
+cors_origins    = ["*"]
+
+[search]
+query_timeout_ms = 8000     # a search is aborted after this long (HTTP 503 query_timeout)
+count_cap        = 10000    # fts5 engine only: totals above this are reported as "gte"
+max_limit        = 50
+max_query_len    = 200
+max_terms        = 8
+
+# ---- rate limiting (no token needed) -------------------------------------------------
+# Cost units per search: book 1, section 2, page (full text) 5, +3 single-character term,
+# +5 exact_total.  Defaults below are sized for a 2-vCPU host; see docs/RATE_LIMITING.md
+# and docs/BENCHMARK.md before changing them.
+[limits.global]
+rate_per_sec     = 10
+burst            = 20
+budget_per_min   = 600
+max_concurrent   = 4        # in-flight searches, all callers
+heavy_concurrent = 2        # of which full text ('page' scope)
+queue_wait_ms    = 2000     # wait this long for a free slot, then 503 + Retry-After
+subnet_factor    = 4        # a /24 (IPv6 /56) may use 4x one client's rate
+
+[limits.tiers.anonymous]    # everyone by default
+rate_per_sec   = 2
+burst          = 10
+budget_per_min = 60
+max_concurrent = 2
+max_window     = 200        # offset + limit
+
+[limits.tiers.dev]          # matched by source address; loopback = local development
+cidrs          = ["127.0.0.1/32", "::1/128"]
+rate_per_sec   = 20
+burst          = 60
+budget_per_min = 2000
+max_concurrent = 4
+max_window     = 1000
+
+# ---- databases -----------------------------------------------------------------------
+# Each [[sources]] block is one searchable database.  `type` is a built-in loader
+# ("gazetteers", "jsonl") or "package.module:Class" for your own (docs/ADDING_A_SOURCE.md).
+
+[[sources]]
+type  = "gazetteers"                       # database name users see: gazetteers
+index = "/var/lib/fulltext-search/gazetteers.sqlite"   # catalog (books, sections)
+
+[sources.engine]                           # where page text is searched
+type  = "manticore"                        # or "fts5" (no extra service; small corpora)
+host  = "127.0.0.1"
+port  = 9306
+table = "gazetteers_pages"
+
+[sources.mysql]                            # a READ-ONLY account on the upstream database
+host = "127.0.0.1"
+port = 3306
+user = "fulltext_ro"
+database = "gazetteer"
+password_file = "/etc/fulltext-search/mysql.pw"
+
+# A small second database, entirely local (useful for trying the API):
+# [[sources]]
+# type  = "jsonl"
+# name  = "demo"
+# title = { en = "Demo library", zh-Hant = "示範文庫" }
+# data  = "examples/demo.jsonl"
+# index = "data/demo.sqlite"

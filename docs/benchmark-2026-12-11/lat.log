@@ -1,0 +1,89 @@
+fts5      李安仁        top25_order   cold     325.5 ms  warm      12.9 ms
+fts5      李安仁        count_capped  cold    1868.7 ms  warm      73.5 ms  n=231
+fts5      李安仁        count_exact   cold    1872.4 ms  warm      74.0 ms  n=231
+fts5      李安仁        top25_bm25    cold    2064.8 ms  warm     149.3 ms
+fts5      鄭成功        top25_order   cold      36.1 ms  warm       0.7 ms
+fts5      鄭成功        count_capped  cold    1302.9 ms  warm      39.0 ms  n=1281
+fts5      鄭成功        count_exact   cold    1420.7 ms  warm      39.3 ms  n=1281
+fts5      鄭成功        top25_bm25    cold    2714.1 ms  warm     164.8 ms
+fts5      水利         top25_order   cold      10.0 ms  warm       0.1 ms
+fts5      水利         count_capped  cold     213.3 ms  warm      10.9 ms  n=10000
+fts5      水利         count_exact   cold    1038.3 ms  warm      61.0 ms  n=39466
+fts5      水利         top25_bm25    cold    4861.1 ms  warm     170.2 ms
+fts5      江南通志       top25_order   cold      66.5 ms  warm       1.6 ms
+fts5      江南通志       count_capped  cold    4040.4 ms  warm     151.0 ms  n=5682
+fts5      江南通志       count_exact   cold    4119.2 ms  warm     192.1 ms  n=5682
+fts5      江南通志       top25_bm25    cold    4775.6 ms  warm     292.1 ms
+fts5      乾隆元年       top25_order   cold      20.7 ms  warm       0.3 ms
+fts5      乾隆元年       count_capped  cold    2076.8 ms  warm      58.6 ms  n=10000
+fts5      乾隆元年       count_exact   cold    4222.5 ms  warm     117.0 ms  n=20032
+fts5      乾隆元年       top25_bm25    cold    6992.1 ms  warm     258.6 ms
+fts5      天下         top25_order   cold       7.6 ms  warm       0.1 ms
+fts5      天下         count_capped  cold     110.3 ms  warm       8.3 ms  n=10000
+fts5      天下         count_exact   cold    1863.6 ms  warm     152.8 ms  n=209004
+fts5      天下         top25_bm25    cold    7010.5 ms  warm     518.6 ms
+fts5      舉人         top25_order   cold       9.3 ms  warm       0.0 ms
+fts5      舉人         count_capped  cold     128.0 ms  warm      11.9 ms  n=10000
+fts5      舉人         count_exact   cold    3111.8 ms  warm     168.4 ms  n=207483
+fts5      舉人         top25_bm25    cold    8662.6 ms  warm     541.3 ms
+fts5      之          top25_order   cold       6.3 ms  warm       0.0 ms
+fts5      之          count_capped  cold      16.9 ms  warm       0.8 ms  n=10000
+fts5      之          count_exact   cold    2466.9 ms  warm     120.7 ms  n=2182880
+fts5      之          top25_bm25    cold    9642.5 ms  warm    2236.8 ms
+fts5      不          top25_order   cold       6.3 ms  warm       0.0 ms
+fts5      不          count_capped  cold      12.2 ms  warm       0.7 ms  n=10000
+fts5      不          count_exact   cold    2008.6 ms  warm      96.3 ms  n=1799512
+fts5      不          top25_bm25    cold    8721.8 ms  warm    1784.3 ms
+fts5      舉人 知縣      top25_order   cold      15.7 ms  warm       0.1 ms
+fts5      舉人 知縣      count_capped  cold     674.7 ms  warm      33.2 ms  n=10000
+fts5      舉人 知縣      count_exact   cold    6081.8 ms  warm     264.4 ms  n=75093
+fts5      舉人 知縣      top25_bm25    cold   10765.5 ms  warm     733.7 ms
+fts5      舉人 -知縣     top25_order   cold      14.1 ms  warm       0.1 ms
+fts5      舉人 -知縣     count_capped  cold     340.6 ms  warm      19.3 ms  n=10000
+fts5      舉人 -知縣     count_exact   cold    6113.5 ms  warm     299.9 ms  n=132390
+fts5      舉人 -知縣     top25_bm25    cold   10878.3 ms  warm     846.2 ms
+manticore 李安仁        top25_order   cold     176.0 ms  warm      97.1 ms
+manticore 李安仁        count_capped  cold     107.3 ms  warm      99.1 ms  n=231
+manticore 李安仁        count_exact   cold      97.4 ms  warm      97.0 ms  n=231
+manticore 李安仁        top25_bm25    cold      98.3 ms  warm      98.0 ms
+manticore 鄭成功        top25_order   cold     313.5 ms  warm      50.2 ms
+manticore 鄭成功        count_capped  cold      46.1 ms  warm      43.3 ms  n=1281
+manticore 鄭成功        count_exact   cold      45.8 ms  warm      42.8 ms  n=1281
+manticore 鄭成功        top25_bm25    cold      44.6 ms  warm      43.1 ms
+manticore 水利         top25_order   cold     125.9 ms  warm      89.5 ms
+manticore 水利         count_capped  cold      91.6 ms  warm      83.5 ms  n=39468
+manticore 水利         count_exact   cold      95.3 ms  warm     100.7 ms  n=39468
+manticore 水利         top25_bm25    cold      98.9 ms  warm     102.9 ms
+manticore 江南通志       top25_order   cold     428.8 ms  warm     305.5 ms
+manticore 江南通志       count_capped  cold     230.0 ms  warm     228.2 ms  n=5683
+manticore 江南通志       count_exact   cold     233.5 ms  warm     238.1 ms  n=5683
+manticore 江南通志       top25_bm25    cold     222.6 ms  warm     219.7 ms
+manticore 乾隆元年       top25_order   cold     464.8 ms  warm     180.7 ms
+manticore 乾隆元年       count_capped  cold     181.3 ms  warm     179.1 ms  n=20043
+manticore 乾隆元年       count_exact   cold     179.1 ms  warm     179.4 ms  n=20043
+manticore 乾隆元年       top25_bm25    cold     178.3 ms  warm     180.0 ms
+manticore 天下         top25_order   cold     290.5 ms  warm     227.2 ms
+manticore 天下         count_capped  cold     213.3 ms  warm     218.7 ms  n=209011
+manticore 天下         count_exact   cold     205.6 ms  warm     202.4 ms  n=209011
+manticore 天下         top25_bm25    cold     215.1 ms  warm     251.6 ms
+manticore 舉人         top25_order   cold     378.3 ms  warm     319.7 ms
+manticore 舉人         count_capped  cold     299.8 ms  warm     303.9 ms  n=207505
+manticore 舉人         count_exact   cold     295.6 ms  warm     305.4 ms  n=207505
+manticore 舉人         top25_bm25    cold     303.4 ms  warm     320.9 ms
+manticore 之          top25_order   cold     131.8 ms  warm     124.1 ms
+manticore 之          count_capped  cold     124.4 ms  warm     120.4 ms  n=2182880
+manticore 之          count_exact   cold      25.1 ms  warm      23.3 ms  n=2182880
+manticore 之          top25_bm25    cold     140.0 ms  warm     138.6 ms
+manticore 不          top25_order   cold     120.1 ms  warm     104.9 ms
+manticore 不          count_capped  cold     108.7 ms  warm     104.7 ms  n=1799512
+manticore 不          count_exact   cold      22.8 ms  warm      21.3 ms  n=1799512
+manticore 不          top25_bm25    cold     117.3 ms  warm     113.7 ms
+manticore 舉人 知縣      top25_order   cold     685.0 ms  warm     611.8 ms
+manticore 舉人 知縣      count_capped  cold     582.9 ms  warm     586.6 ms  n=75096
+manticore 舉人 知縣      count_exact   cold     792.7 ms  warm     608.5 ms  n=75096
+manticore 舉人 知縣      top25_bm25    cold     673.4 ms  warm     649.8 ms
+manticore 舉人 -知縣     top25_order   cold     854.1 ms  warm     679.0 ms
+manticore 舉人 -知縣     count_capped  cold     635.9 ms  warm     641.1 ms  n=132409
+manticore 舉人 -知縣     count_exact   cold     656.9 ms  warm     635.1 ms  n=132409
+manticore 舉人 -知縣     top25_bm25    cold     657.5 ms  warm     654.9 ms
+RESULT_WRITTEN

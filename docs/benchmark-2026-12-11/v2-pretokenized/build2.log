@@ -1,0 +1,16 @@
+Manticore 32.1.3 9d4cd4df2@26112010
+Copyright (c) 2001-2016, Andrew Aksyonoff
+Copyright (c) 2008-2016, Sphinx Technologies Inc (http://sphinxsearch.com)
+Copyright (c) 2017-2026, Manticore Software LTD (https://manticoresearch.com)
+
+using config file '/srv/bench/ft/mt2/manticore.conf'...
+indexing table 'pages'...
+export-tsv: 2880919 pages
+collected 2880919 docs, 4389.1 MB
+creating lookup: 2880.9 Kdocs, 100.0% done
+sorted 1094.2 Mhits, 100.0% done
+total 2880919 docs, 4389117824 bytes
+total 1379.016 sec, 3182789 bytes/sec, 2089.11 docs/sec
+total 1578 reads, 8.751 sec, 1696.7 kb/call avg, 5.5 msec/call avg
+total 6848 writes, 3.419 sec, 931.4 kb/call avg, 0.4 msec/call avg
+BUILD_DONE rc=0 1379 s

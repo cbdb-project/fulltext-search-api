@@ -1,0 +1,50 @@
+{
+ "idle_upstream_mysql_p50_ms": 1.6,
+ "idle_upstream_apache_p50_ms": 0.8,
+ "manticore": [
+  {
+   "concurrency": 1,
+   "searches": 65,
+   "per_sec": 2.17,
+   "p50_ms": 346.3,
+   "p95_ms": 1227.0,
+   "max_ms": 1279.5,
+   "errors": 0,
+   "steal_jiffies": 75,
+   "upstream_mysql_p50_ms": 2.2,
+   "upstream_mysql_max_ms": 12.3,
+   "upstream_apache_p50_ms": 1.1,
+   "upstream_apache_max_ms": 14.3
+  },
+  {
+   "concurrency": 2,
+   "searches": 87,
+   "per_sec": 2.9,
+   "p50_ms": 539.1,
+   "p95_ms": 1868.1,
+   "max_ms": 1930.5,
+   "errors": 0,
+   "steal_jiffies": 1,
+   "upstream_mysql_p50_ms": 3.0,
+   "upstream_mysql_max_ms": 4.9,
+   "upstream_apache_p50_ms": 1.5,
+   "upstream_apache_max_ms": 3.6
+  },
+  {
+   "concurrency": 4,
+   "searches": 82,
+   "per_sec": 2.73,
+   "p50_ms": 1212.9,
+   "p95_ms": 3745.9,
+   "max_ms": 3914.6,
+   "errors": 0,
+   "steal_jiffies": 0,
+   "upstream_mysql_p50_ms": 2.6,
+   "upstream_mysql_max_ms": 4.9,
+   "upstream_apache_p50_ms": 1.6,
+   "upstream_apache_max_ms": 4.3
+  }
+ ],
+ "searchd_rss_mb": 467,
+ "bench_python_maxrss_mb": 29
+}

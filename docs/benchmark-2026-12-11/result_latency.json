@@ -1,0 +1,448 @@
+{
+ "fts5": {
+  "李安仁": {
+   "top25_order": {
+    "cold_ms": 325.5,
+    "warm_ms": 12.9
+   },
+   "count_capped": {
+    "cold_ms": 1868.7,
+    "warm_ms": 73.5,
+    "value": 231
+   },
+   "count_exact": {
+    "cold_ms": 1872.4,
+    "warm_ms": 74.0,
+    "value": 231
+   },
+   "top25_bm25": {
+    "cold_ms": 2064.8,
+    "warm_ms": 149.3
+   }
+  },
+  "鄭成功": {
+   "top25_order": {
+    "cold_ms": 36.1,
+    "warm_ms": 0.7
+   },
+   "count_capped": {
+    "cold_ms": 1302.9,
+    "warm_ms": 39.0,
+    "value": 1281
+   },
+   "count_exact": {
+    "cold_ms": 1420.7,
+    "warm_ms": 39.3,
+    "value": 1281
+   },
+   "top25_bm25": {
+    "cold_ms": 2714.1,
+    "warm_ms": 164.8
+   }
+  },
+  "水利": {
+   "top25_order": {
+    "cold_ms": 10.0,
+    "warm_ms": 0.1
+   },
+   "count_capped": {
+    "cold_ms": 213.3,
+    "warm_ms": 10.9,
+    "value": 10000
+   },
+   "count_exact": {
+    "cold_ms": 1038.3,
+    "warm_ms": 61.0,
+    "value": 39466
+   },
+   "top25_bm25": {
+    "cold_ms": 4861.1,
+    "warm_ms": 170.2
+   }
+  },
+  "江南通志": {
+   "top25_order": {
+    "cold_ms": 66.5,
+    "warm_ms": 1.6
+   },
+   "count_capped": {
+    "cold_ms": 4040.4,
+    "warm_ms": 151.0,
+    "value": 5682
+   },
+   "count_exact": {
+    "cold_ms": 4119.2,
+    "warm_ms": 192.1,
+    "value": 5682
+   },
+   "top25_bm25": {
+    "cold_ms": 4775.6,
+    "warm_ms": 292.1
+   }
+  },
+  "乾隆元年": {
+   "top25_order": {
+    "cold_ms": 20.7,
+    "warm_ms": 0.3
+   },
+   "count_capped": {
+    "cold_ms": 2076.8,
+    "warm_ms": 58.6,
+    "value": 10000
+   },
+   "count_exact": {
+    "cold_ms": 4222.5,
+    "warm_ms": 117.0,
+    "value": 20032
+   },
+   "top25_bm25": {
+    "cold_ms": 6992.1,
+    "warm_ms": 258.6
+   }
+  },
+  "天下": {
+   "top25_order": {
+    "cold_ms": 7.6,
+    "warm_ms": 0.1
+   },
+   "count_capped": {
+    "cold_ms": 110.3,
+    "warm_ms": 8.3,
+    "value": 10000
+   },
+   "count_exact": {
+    "cold_ms": 1863.6,
+    "warm_ms": 152.8,
+    "value": 209004
+   },
+   "top25_bm25": {
+    "cold_ms": 7010.5,
+    "warm_ms": 518.6
+   }
+  },
+  "舉人": {
+   "top25_order": {
+    "cold_ms": 9.3,
+    "warm_ms": 0.0
+   },
+   "count_capped": {
+    "cold_ms": 128.0,
+    "warm_ms": 11.9,
+    "value": 10000
+   },
+   "count_exact": {
+    "cold_ms": 3111.8,
+    "warm_ms": 168.4,
+    "value": 207483
+   },
+   "top25_bm25": {
+    "cold_ms": 8662.6,
+    "warm_ms": 541.3
+   }
+  },
+  "之": {
+   "top25_order": {
+    "cold_ms": 6.3,
+    "warm_ms": 0.0
+   },
+   "count_capped": {
+    "cold_ms": 16.9,
+    "warm_ms": 0.8,
+    "value": 10000
+   },
+   "count_exact": {
+    "cold_ms": 2466.9,
+    "warm_ms": 120.7,
+    "value": 2182880
+   },
+   "top25_bm25": {
+    "cold_ms": 9642.5,
+    "warm_ms": 2236.8
+   }
+  },
+  "不": {
+   "top25_order": {
+    "cold_ms": 6.3,
+    "warm_ms": 0.0
+   },
+   "count_capped": {
+    "cold_ms": 12.2,
+    "warm_ms": 0.7,
+    "value": 10000
+   },
+   "count_exact": {
+    "cold_ms": 2008.6,
+    "warm_ms": 96.3,
+    "value": 1799512
+   },
+   "top25_bm25": {
+    "cold_ms": 8721.8,
+    "warm_ms": 1784.3
+   }
+  },
+  "舉人 知縣": {
+   "top25_order": {
+    "cold_ms": 15.7,
+    "warm_ms": 0.1
+   },
+   "count_capped": {
+    "cold_ms": 674.7,
+    "warm_ms": 33.2,
+    "value": 10000
+   },
+   "count_exact": {
+    "cold_ms": 6081.8,
+    "warm_ms": 264.4,
+    "value": 75093
+   },
+   "top25_bm25": {
+    "cold_ms": 10765.5,
+    "warm_ms": 733.7
+   }
+  },
+  "舉人 -知縣": {
+   "top25_order": {
+    "cold_ms": 14.1,
+    "warm_ms": 0.1
+   },
+   "count_capped": {
+    "cold_ms": 340.6,
+    "warm_ms": 19.3,
+    "value": 10000
+   },
+   "count_exact": {
+    "cold_ms": 6113.5,
+    "warm_ms": 299.9,
+    "value": 132390
+   },
+   "top25_bm25": {
+    "cold_ms": 10878.3,
+    "warm_ms": 846.2
+   }
+  }
+ },
+ "manticore": {
+  "李安仁": {
+   "top25_order": {
+    "cold_ms": 176.0,
+    "warm_ms": 97.1
+   },
+   "count_capped": {
+    "cold_ms": 107.3,
+    "warm_ms": 99.1,
+    "value": 231
+   },
+   "count_exact": {
+    "cold_ms": 97.4,
+    "warm_ms": 97.0,
+    "value": 231
+   },
+   "top25_bm25": {
+    "cold_ms": 98.3,
+    "warm_ms": 98.0
+   }
+  },
+  "鄭成功": {
+   "top25_order": {
+    "cold_ms": 313.5,
+    "warm_ms": 50.2
+   },
+   "count_capped": {
+    "cold_ms": 46.1,
+    "warm_ms": 43.3,
+    "value": 1281
+   },
+   "count_exact": {
+    "cold_ms": 45.8,
+    "warm_ms": 42.8,
+    "value": 1281
+   },
+   "top25_bm25": {
+    "cold_ms": 44.6,
+    "warm_ms": 43.1
+   }
+  },
+  "水利": {
+   "top25_order": {
+    "cold_ms": 125.9,
+    "warm_ms": 89.5
+   },
+   "count_capped": {
+    "cold_ms": 91.6,
+    "warm_ms": 83.5,
+    "value": 39468
+   },
+   "count_exact": {
+    "cold_ms": 95.3,
+    "warm_ms": 100.7,
+    "value": 39468
+   },
+   "top25_bm25": {
+    "cold_ms": 98.9,
+    "warm_ms": 102.9
+   }
+  },
+  "江南通志": {
+   "top25_order": {
+    "cold_ms": 428.8,
+    "warm_ms": 305.5
+   },
+   "count_capped": {
+    "cold_ms": 230.0,
+    "warm_ms": 228.2,
+    "value": 5683
+   },
+   "count_exact": {
+    "cold_ms": 233.5,
+    "warm_ms": 238.1,
+    "value": 5683
+   },
+   "top25_bm25": {
+    "cold_ms": 222.6,
+    "warm_ms": 219.7
+   }
+  },
+  "乾隆元年": {
+   "top25_order": {
+    "cold_ms": 464.8,
+    "warm_ms": 180.7
+   },
+   "count_capped": {
+    "cold_ms": 181.3,
+    "warm_ms": 179.1,
+    "value": 20043
+   },
+   "count_exact": {
+    "cold_ms": 179.1,
+    "warm_ms": 179.4,
+    "value": 20043
+   },
+   "top25_bm25": {
+    "cold_ms": 178.3,
+    "warm_ms": 180.0
+   }
+  },
+  "天下": {
+   "top25_order": {
+    "cold_ms": 290.5,
+    "warm_ms": 227.2
+   },
+   "count_capped": {
+    "cold_ms": 213.3,
+    "warm_ms": 218.7,
+    "value": 209011
+   },
+   "count_exact": {
+    "cold_ms": 205.6,
+    "warm_ms": 202.4,
+    "value": 209011
+   },
+   "top25_bm25": {
+    "cold_ms": 215.1,
+    "warm_ms": 251.6
+   }
+  },
+  "舉人": {
+   "top25_order": {
+    "cold_ms": 378.3,
+    "warm_ms": 319.7
+   },
+   "count_capped": {
+    "cold_ms": 299.8,
+    "warm_ms": 303.9,
+    "value": 207505
+   },
+   "count_exact": {
+    "cold_ms": 295.6,
+    "warm_ms": 305.4,
+    "value": 207505
+   },
+   "top25_bm25": {
+    "cold_ms": 303.4,
+    "warm_ms": 320.9
+   }
+  },
+  "之": {
+   "top25_order": {
+    "cold_ms": 131.8,
+    "warm_ms": 124.1
+   },
+   "count_capped": {
+    "cold_ms": 124.4,
+    "warm_ms": 120.4,
+    "value": 2182880
+   },
+   "count_exact": {
+    "cold_ms": 25.1,
+    "warm_ms": 23.3,
+    "value": 2182880
+   },
+   "top25_bm25": {
+    "cold_ms": 140.0,
+    "warm_ms": 138.6
+   }
+  },
+  "不": {
+   "top25_order": {
+    "cold_ms": 120.1,
+    "warm_ms": 104.9
+   },
+   "count_capped": {
+    "cold_ms": 108.7,
+    "warm_ms": 104.7,
+    "value": 1799512
+   },
+   "count_exact": {
+    "cold_ms": 22.8,
+    "warm_ms": 21.3,
+    "value": 1799512
+   },
+   "top25_bm25": {
+    "cold_ms": 117.3,
+    "warm_ms": 113.7
+   }
+  },
+  "舉人 知縣": {
+   "top25_order": {
+    "cold_ms": 685.0,
+    "warm_ms": 611.8
+   },
+   "count_capped": {
+    "cold_ms": 582.9,
+    "warm_ms": 586.6,
+    "value": 75096
+   },
+   "count_exact": {
+    "cold_ms": 792.7,
+    "warm_ms": 608.5,
+    "value": 75096
+   },
+   "top25_bm25": {
+    "cold_ms": 673.4,
+    "warm_ms": 649.8
+   }
+  },
+  "舉人 -知縣": {
+   "top25_order": {
+    "cold_ms": 854.1,
+    "warm_ms": 679.0
+   },
+   "count_capped": {
+    "cold_ms": 635.9,
+    "warm_ms": 641.1,
+    "value": 132409
+   },
+   "count_exact": {
+    "cold_ms": 656.9,
+    "warm_ms": 635.1,
+    "value": 132409
+   },
+   "top25_bm25": {
+    "cold_ms": 657.5,
+    "warm_ms": 654.9
+   }
+  }
+ },
+ "searchd_rss_mb": 494,
+ "bench_python_maxrss_mb": 30
+}

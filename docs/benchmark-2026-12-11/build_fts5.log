@@ -1,0 +1,64 @@
+      0s steal+0 books …
+      0s steal+0   6892 books
+      0s steal+0 sections …
+     10s steal+3   407384 sections
+     10s steal+3 pages after id 0 …
+     23s steal+5   50000 pages, 3632/s
+     39s steal+7   100000 pages, 3447/s
+     53s steal+9   150000 pages, 3445/s
+     70s steal+76   200000 pages, 3302/s
+     91s steal+80   250000 pages, 3070/s
+    108s steal+82   300000 pages, 3034/s
+    134s steal+119   350000 pages, 2815/s
+    157s steal+120   400000 pages, 2717/s
+    173s steal+122   450000 pages, 2746/s
+    192s steal+261   500000 pages, 2743/s
+    207s steal+265   550000 pages, 2785/s
+    224s steal+268   600000 pages, 2803/s
+    241s steal+487   650000 pages, 2813/s
+    254s steal+493   700000 pages, 2861/s
+    268s steal+496   750000 pages, 2898/s
+    285s steal+500   800000 pages, 2905/s
+    305s steal+620   850000 pages, 2874/s
+    326s steal+623   900000 pages, 2840/s
+    345s steal+628   950000 pages, 2834/s
+    363s steal+713   1000000 pages, 2830/s
+    388s steal+716   1050000 pages, 2772/s
+    409s steal+720   1100000 pages, 2751/s
+    427s steal+760   1150000 pages, 2753/s
+    445s steal+763   1200000 pages, 2758/s
+    463s steal+776   1250000 pages, 2759/s
+    489s steal+845   1300000 pages, 2713/s
+    518s steal+852   1350000 pages, 2656/s
+    547s steal+1243   1400000 pages, 2607/s
+    571s steal+1249   1450000 pages, 2584/s
+    595s steal+1266   1500000 pages, 2561/s
+    618s steal+1372   1550000 pages, 2549/s
+    643s steal+1379   1600000 pages, 2525/s
+    678s steal+1489   1650000 pages, 2468/s
+    714s steal+1498   1700000 pages, 2415/s
+    737s steal+1573   1750000 pages, 2404/s
+    761s steal+1607   1800000 pages, 2396/s
+    786s steal+1707   1850000 pages, 2382/s
+    817s steal+1719   1900000 pages, 2353/s
+    843s steal+1871   1950000 pages, 2339/s
+    860s steal+1877   2000000 pages, 2351/s
+    882s steal+1883   2050000 pages, 2349/s
+    917s steal+2125   2100000 pages, 2315/s
+   1043s steal+2299   2150000 pages, 2081/s
+   1169s steal+2633   2200000 pages, 1898/s
+   1217s steal+2921   2250000 pages, 1863/s
+   1232s steal+2925   2300000 pages, 1882/s
+   1245s steal+2927   2350000 pages, 1902/s
+   1263s steal+3171   2400000 pages, 1915/s
+   1281s steal+3183   2450000 pages, 1927/s
+   1304s steal+3190   2500000 pages, 1932/s
+   1343s steal+3365   2550000 pages, 1912/s
+   1361s steal+3378   2600000 pages, 1924/s
+   1389s steal+3500   2650000 pages, 1921/s
+   1409s steal+3511   2700000 pages, 1930/s
+   1424s steal+3517   2750000 pages, 1945/s
+   1444s steal+3739   2800000 pages, 1951/s
+   1457s steal+3744   2850000 pages, 1968/s
+   2075s steal+5036 done
+BUILD_DONE 2075 s steal_jiffies 5036
