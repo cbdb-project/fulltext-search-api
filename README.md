@@ -16,10 +16,16 @@ corpora on modest hardware. The design choices — and the measurements behind t
 
 ## Highlights
 
-* **Databases are plug-ins.** The first one, `gazetteers`, reads an existing MySQL corpus of
-  2.9 million pages **read-only**; it never changes the upstream application or data.
-  New databases — including remote APIs with a completely different shape — plug in through one
-  interface ([docs/ADDING_A_SOURCE.md](docs/ADDING_A_SOURCE.md)). `examples/demo.jsonl` is a tiny one.
+* **Self-contained.** Every database lives in the service's own *store*: one SQLite file holding
+  its books, sections and page text. Data from elsewhere is imported once (`fulltext-search import`,
+  e.g. from an upstream MySQL corpus through a read-only account) and checked page by page
+  (`fulltext-search compare`). After that the running service depends on no other system.
+  Search indexes are derived from the stores and can be rebuilt from them at any time.
+* **Databases are plug-ins.** Stores, a JSONL file, or your own adapter — including remote APIs with a
+  completely different shape — plug in through one interface
+  ([docs/ADDING_A_SOURCE.md](docs/ADDING_A_SOURCE.md)). `examples/demo.jsonl` is a tiny one.
+* **Licences travel with the text.** A database can declare `license` and `attribution`; both are
+  returned in `/v1/databases` and with every page the API serves.
 * **Two page-text engines, same query semantics.**
   `manticore` (Manticore Search) for large corpora; `fts5` (SQLite) for small ones, development and
   tests — no extra service. Both index the same normalised token stream, so a query means the same
@@ -51,7 +57,7 @@ curl 'http://127.0.0.1:8080/v1/search?q=學而時習之'
 pytest            # Manticore cases run too when MANTICORE_BIN points at searchd/indexer
 ```
 
-Production setup (Manticore, read-only upstream account, systemd, reverse proxy):
+Production setup (importing data into stores, Manticore, systemd, reverse proxy):
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## API
@@ -59,9 +65,9 @@ Production setup (Manticore, read-only upstream account, systemd, reverse proxy)
 | Endpoint | Purpose |
 |---|---|
 | `GET /v1/search` | search (below) |
-| `GET /v1/databases`, `/v1/databases/{db}` | list / describe databases, with index stats |
+| `GET /v1/databases`, `/v1/databases/{db}` | list / describe databases: description, licence and attribution, index and store stats |
 | `GET /v1/databases/{db}/books/{id}` | a book and its table of contents |
-| `GET /v1/databases/{db}/books/{id}/pages/{page_no}` | one page's text |
+| `GET /v1/databases/{db}/books/{id}/pages/{page_no}` | one page's text (with the database's licence and attribution, if any) |
 | `GET /v1/limits` | public rate-limit policy and your remaining budget |
 | `GET /healthz` | liveness |
 
@@ -115,7 +121,8 @@ Real output from the `gazetteers` database (2.9 M pages, Manticore engine, 2-vCP
 
 ```
 src/fulltext_search/  app.py (HTTP) · service.py (multi-database merge) · limits.py (rate limiting)
-                      query.py / text.py (syntax, tokenisation) · sources/ (databases + engines)
+                      query.py / text.py (syntax, tokenisation) · store.py (the service's own data)
+                      sources/ (databases, upstream readers, engines)
 config/               config.example.toml
 docs/                 BENCHMARK.md · DEPLOYMENT.md · RATE_LIMITING.md · ADDING_A_SOURCE.md
 examples/             demo.jsonl
@@ -139,9 +146,12 @@ License: MIT.
 
 ### 特點
 
-* **資料庫以外掛接入**。第一個是 `gazetteers`，以**唯讀**方式讀取現有 MySQL 文本庫（290 萬頁），不改動上游應用與資料。
-  新資料庫（包括形態完全不同的遠端 API）經同一介面接入（[docs/ADDING_A_SOURCE.md](docs/ADDING_A_SOURCE.md)），
-  `examples/demo.jsonl` 是最小範例。
+* **自給自足**。每個資料庫都放在服務自己的「存儲」裡：一個 SQLite 檔，含書目、章節與逐頁全文。
+  外部資料只匯入一次（`fulltext-search import`，例如經唯讀帳號從上游 MySQL 文本庫讀取），並逐頁核對
+  （`fulltext-search compare`）。之後運行中的服務不依賴任何其他系統；檢索索引由存儲衍生，隨時可以重建。
+* **資料庫以外掛接入**。存儲、JSONL 檔或自寫的轉接器（包括形態完全不同的遠端 API）都經同一介面接入
+  （[docs/ADDING_A_SOURCE.md](docs/ADDING_A_SOURCE.md)），`examples/demo.jsonl` 是最小範例。
+* **授權隨文字一起提供**。資料庫可宣告 `license` 與 `attribution`，兩者會出現在 `/v1/databases` 以及 API 回傳的每一頁中。
 * **兩種全文引擎，查詢語義相同**。`manticore`（Manticore Search）適合大文本庫；`fts5`（SQLite）不需額外服務，
   適合小文本庫、開發與測試。兩者索引同一套正規化後的詞元，同一查詢在兩邊意義相同；測試在兩種引擎上都會跑。
 * **以實測為據**。在 2 vCPU / 4 GB、290 萬頁的主機上，Manticore 不論快取冷熱，常見檢索都在 0.1–1.3 秒；
@@ -152,7 +162,7 @@ License: MIT.
 ### 快速開始
 
 不需任何資料庫即可在本機試用：見上方英文的指令（以 `examples/demo.jsonl` 建索引後啟動）。
-正式部署（Manticore、上游唯讀帳號、systemd、反向代理）見 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)。
+正式部署（把資料匯入存儲、Manticore、systemd、反向代理）見 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)。
 
 ### 介面重點
 
