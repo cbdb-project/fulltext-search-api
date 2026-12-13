@@ -248,7 +248,9 @@ class Limiter:
 
 
 COSTS = {"database": 0, "book": 1, "section": 2, "page": 5,
-         "single_character_term": 3, "exact_total": 5, "minimum": 1}
+         "single_character_term": 3, "exact_total": 5, "minimum": 1,
+         # lookups: one section or page = 1; section text = 1 per started block of 10 requested pages
+         "lookup": 1, "section_pages_per_10": 1}
 
 
 def cost_of(scopes: tuple[str, ...], single_char: bool, exact_total: bool) -> float:

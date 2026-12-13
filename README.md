@@ -66,6 +66,8 @@ Production setup (importing data into stores, Manticore, systemd, reverse proxy)
 | `GET /v1/databases`, `/v1/databases/{db}` | list / describe databases: description, licence and attribution, index and store stats |
 | `GET /v1/databases/{db}/books/{id}` | a book and its table of contents |
 | `GET /v1/databases/{db}/books/{id}/pages/{page_no}` | one page's text (with the database's licence and attribution, if any) |
+| `GET /v1/databases/{db}/sections/{id}` | one section (table-of-contents entry): its book, the pages it covers, previous/next section |
+| `GET /v1/databases/{db}/sections/{id}/pages` | the section's page text in order; `offset`, `limit` (≤ 50, default 20) |
 | `GET /v1/limits` | public rate-limit policy and your remaining budget |
 | `GET /healthz` | liveness |
 
@@ -112,6 +114,10 @@ Real output from the `gazetteers` database (2.9 M pages, Manticore engine, 2-vCP
   not comparable); `total` is the sum.
 * `total_relation: "gte"` means "at least" (capped count on `fts5`, or a search stopped by the timeout).
 * `page_no` is the database's own page number; `local_page` is 1-based inside the book.
+* A section `id` (in `sections[]` and in section hits) is stable and addresses
+  `/v1/databases/{db}/sections/{id}`. Ids are strings in responses: some exceed 2^53, beyond exact
+  JavaScript numbers. `page_count` counts only the pages of the range that lie inside the book; legacy
+  ranges that are empty, reversed or outside the book give `page_count: 0`.
 * A group that could not be answered carries `"error"`; other groups are still returned.
 * Errors are `{"error": {"code", "message"}}`; rate-limit responses carry `Retry-After` and `RateLimit-*`.
 
@@ -169,6 +175,10 @@ License: MIT.
 * 結果按類型分組，各組獨立分頁；多資料庫時以倒數排名融合（RRF）合併，`total` 為各庫之和。
 * `total_relation: "gte"` 表示「至少」（`fts5` 的封頂計數，或因逾時提前停止）。
 * `page_no` 為資料庫自身的頁碼，`local_page` 為書內第幾頁（從 1 起）。
+* 章節 `id`（`sections[]` 與章節命中裡的 `id`）是穩定的，可用 `/v1/databases/{db}/sections/{id}` 取該章節
+  （所屬書目、涵蓋的頁、上一節／下一節），`/v1/databases/{db}/sections/{id}/pages?offset=&limit=` 依序取其逐頁全文（每次 ≤ 50 頁）。
+  回應中的 id 一律是字串（部分超過 2^53，JavaScript 數字無法精確表示）。`page_count` 只計範圍內確實屬於本書的頁；
+  範圍為空、顛倒或落在書外的舊資料，`page_count` 為 0。
 * 某一組無法回答時帶 `"error"`，其他組照常回傳；限流回應帶 `Retry-After` 與 `RateLimit-*` 標頭。
 
 授權：MIT。
