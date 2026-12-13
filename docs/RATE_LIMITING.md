@@ -39,6 +39,8 @@ Plus per-request guards: `query_timeout_ms` (8 s, then 503 `query_timeout`), `co
 | scope `database` | 0 |
 | full-text with a single-character term (e.g. `之`) | +3 |
 | `exact_total=true` on full text | +5 |
+| lookup of one section or one page | 1 |
+| section page text (`/sections/{id}/pages`) | 1 per started 10 of `limit` (50 pages = 5) |
 
 So an anonymous caller gets ~12 full-text searches or 60 title searches per minute. Cheap lookups stay
 cheap, expensive ones are rationed, and the separate full-text lane means a burst of heavy searches
@@ -99,6 +101,7 @@ points to tune against real traffic and the host size.
 ### 成本點數
 
 書名 1、章節 2、全文 5、資料庫名 0；全文含單字詞（如「之」）+3；全文加 `exact_total=true` +5。
+取單一章節或單頁 1；取章節逐頁全文（`/sections/{id}/pages`）按 `limit` 每 10 頁 1 點（50 頁 = 5）。
 因此匿名者每分鐘約可做 12 次全文或 60 次書名檢索：便宜的查詢保持便宜，昂貴的被配給；全文有獨立通道，
 所以一波重查詢也不會餓死書名/章節檢索。
 

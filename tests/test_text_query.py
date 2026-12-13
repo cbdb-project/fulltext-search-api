@@ -60,3 +60,15 @@ def test_placeholder_strings_are_dropped_from_book_meta():
     row = {"author": "NULL", "period": "清", "year": None, "total_page": 10,
            "extra": '{"level1": "金華地區", "level2": "NULL", "edition": "none"}'}
     assert IndexedSource._book_meta(row) == {"period": "清", "total_page": 10, "level1": "金華地區"}
+
+
+def test_section_span_clamps_to_the_book():
+    from fulltext_search.sources.base import IndexedSource
+    book = {"min_page": 1001, "total_page": 4}                               # pages 1001..1004
+    span = lambda a, b: IndexedSource._section_span({"start_page": a, "end_page": b}, book)
+    assert span(1002, 1003) == (1002, 1003)
+    assert span(999, 1002) == (1001, 1002)        # starts before the book
+    assert span(1004, 1003) is None               # reversed range
+    assert span(5000, 5001) is None               # outside the book
+    assert span(None, 1003) is None
+    assert IndexedSource._section_span({"start_page": 1, "end_page": 2}, None) is None

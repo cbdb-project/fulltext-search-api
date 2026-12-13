@@ -87,3 +87,35 @@ def test_demo_example_is_searchable(tmp_path):
 def test_index_page(cfg, registry):
     b = client(cfg, registry).get("/").json()
     assert b["databases"] == ["gz"] and b["interactive_docs"] == "/docs"
+
+
+def test_section_lookup(cfg, registry):
+    c = client(cfg, registry, "127.0.0.1")
+    secs = c.get("/v1/databases/gz/books/A1").json()["sections"]
+    first, second = (str(s["id"]) for s in secs)
+    r = c.get(f"/v1/databases/gz/sections/{first}")
+    assert r.status_code == 200 and "RateLimit-Remaining" in r.headers
+    d = r.json()
+    assert d["id"] == first and d["title"] == "卷一!選舉" and d["book"]["title"] == "江南通志"
+    assert (d["page_count"], d["first_local_page"], d["last_local_page"]) == (2, 1, 2)
+    assert d["prev"] is None and d["next"]["id"] == second
+    assert c.get(f"/v1/databases/gz/sections/{second}").json()["prev"]["id"] == first
+
+
+def test_section_pages(cfg, registry):
+    c = client(cfg, registry, "127.0.0.1")
+    sid = str(c.get("/v1/databases/gz/books/A1").json()["sections"][0]["id"])
+    one = c.get(f"/v1/databases/gz/sections/{sid}/pages?limit=1").json()
+    assert one["page_count"] == 2 and [p["local_page"] for p in one["pages"]] == [1]
+    rest = c.get(f"/v1/databases/gz/sections/{sid}/pages?offset=1").json()["pages"]
+    assert len(rest) == 1 and "水利" in rest[0]["text"]
+    assert c.get(f"/v1/databases/gz/sections/{sid}/pages?offset=5").json()["pages"] == []
+
+
+def test_section_errors(cfg, registry):
+    c = client(cfg, registry, "127.0.0.1")
+    assert c.get("/v1/databases/gz/sections/999999").status_code == 404
+    assert c.get("/v1/databases/gz/sections/99999999999999999999").status_code == 404   # beyond 2**63
+    assert c.get("/v1/databases/gz/sections/abc").status_code == 422
+    assert c.get("/v1/databases/gz/sections/1/pages?limit=51").status_code == 422
+    assert c.get("/v1/databases/nope/sections/1").status_code == 404

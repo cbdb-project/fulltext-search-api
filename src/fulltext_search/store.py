@@ -239,6 +239,15 @@ class StoreSource(IndexedSource):
         finally:
             con.close()
 
+    def fetch_page_range(self, book_id: str, first: int, last: int, offset: int, limit: int) -> list[tuple[int, str]]:
+        con = self._store()
+        try:
+            return [(r["page_no"], r["text"]) for r in con.execute(
+                "SELECT page_no, text FROM pages WHERE book_id=? AND page_no BETWEEN ? AND ? ORDER BY page_no "
+                "LIMIT ? OFFSET ?", (book_id, first, last, limit, offset))]
+        finally:
+            con.close()
+
     def book_page_offsets(self) -> dict[str, int]:
         con = self._store()
         try:

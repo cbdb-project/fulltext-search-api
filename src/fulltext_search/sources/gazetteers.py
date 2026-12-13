@@ -156,6 +156,16 @@ class GazetteersSource(IndexedSource):
         finally:
             con.close()
 
+    def fetch_page_range(self, book_id: str, first: int, last: int, offset: int, limit: int) -> list[tuple[int, str]]:
+        con = self._connect()
+        try:
+            with con.cursor() as c:
+                c.execute("SELECT page_no, content FROM contents_myisam_ft WHERE book_id=%s AND page_no BETWEEN %s AND %s "
+                          "ORDER BY page_no LIMIT %s OFFSET %s", (book_id, first, last, limit, offset))
+                return [(r["page_no"], r["content"]) for r in c.fetchall()]
+        finally:
+            con.close()
+
     def book_page_offsets(self) -> dict[str, int]:
         """First (corpus-global) page number of every book, in one aggregate query."""
         con = self._connect()

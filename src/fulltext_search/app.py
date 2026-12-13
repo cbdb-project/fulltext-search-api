@@ -1,6 +1,7 @@
 """HTTP layer (FastAPI).  Read-only, no authentication in this version."""
 from __future__ import annotations
 
+import math
 import os
 from typing import Annotated
 
@@ -10,7 +11,7 @@ from fastapi.responses import JSONResponse
 
 from . import __version__
 from .config import Config, load
-from .limits import Limiter, Rejected, cost_of
+from .limits import COSTS, Limiter, Rejected, cost_of
 from .models import SCOPES, EngineUnavailable, SearchRequest, SearchTimeout
 from .query import QueryError, parse
 from .service import Registry
@@ -160,6 +161,47 @@ def create_app(cfg: Config | None = None, registry: Registry | None = None) -> F
             ticket.release()
         if not r:
             raise HTTPException(404, "unknown page")
+        return JSONResponse(r, headers=ticket.headers)
+
+    MAX_ID = 2**63 - 1      # SQLite INTEGER PRIMARY KEY range
+
+    @app.get("/v1/databases/{name}/sections/{section_id}")
+    async def get_section(name: str, section_id: int, request: Request):
+        """A section (table-of-contents entry) by the ``id`` used in ``sections[]`` and section search hits:
+        its book, the pages it covers, and the previous/next section.  Ids are returned as strings."""
+        try:
+            s = reg.select([name])[0]
+        except KeyError:
+            raise HTTPException(404, "unknown database")
+        if not 0 <= section_id <= MAX_ID:
+            raise HTTPException(404, "unknown section")
+        ticket = await limiter.acquire(who(request), COSTS["lookup"], False)
+        try:
+            r = s.get_section(section_id) if hasattr(s, "get_section") else None
+        finally:
+            ticket.release()
+        if not r:
+            raise HTTPException(404, "unknown section")
+        return JSONResponse(r, headers=ticket.headers)
+
+    @app.get("/v1/databases/{name}/sections/{section_id}/pages")
+    async def get_section_pages(name: str, section_id: int, request: Request,
+                                offset: Annotated[int, Query(ge=0, le=100_000)] = 0,
+                                limit: Annotated[int, Query(ge=1, le=50)] = 20):
+        """The text of a section's pages in order, ``limit`` (≤ 50) at a time from ``offset``."""
+        try:
+            s = reg.select([name])[0]
+        except KeyError:
+            raise HTTPException(404, "unknown database")
+        if not 0 <= section_id <= MAX_ID:
+            raise HTTPException(404, "unknown section")
+        ticket = await limiter.acquire(who(request), math.ceil(limit / 10) * COSTS["section_pages_per_10"], False)
+        try:
+            r = s.get_section_pages(section_id, offset, limit) if hasattr(s, "get_section_pages") else None
+        finally:
+            ticket.release()
+        if not r:
+            raise HTTPException(404, "unknown section")
         return JSONResponse(r, headers=ticket.headers)
 
     return app

@@ -40,6 +40,8 @@ class Source(Protocol):
     def search(self, req: SearchRequest) -> dict[str, Group]: ...
     def get_book(self, book_id: str) -> dict[str, Any] | None: ...
     def get_page(self, book_id: str, page_no: int) -> dict[str, Any] | None: ...
+    def get_section(self, section_id: int) -> dict[str, Any] | None: ...
+    def get_section_pages(self, section_id: int, offset: int, limit: int) -> dict[str, Any] | None: ...
     def stats(self) -> dict[str, Any]: ...
 
 
@@ -121,6 +123,19 @@ class IndexedSource:
     def iter_pages(self, after_id: int) -> Iterator[list[dict[str, Any]]]: raise NotImplementedError
     def fetch_page_texts(self, ids: list[int]) -> dict[int, str]: return {}
     def fetch_page(self, book_id: str, page_no: int) -> str | None: return None
+
+    def fetch_page_range(self, book_id: str, first: int, last: int, offset: int, limit: int) -> list[tuple[int, str]]:
+        """(page_no, text) for pages first..last of a book, in order, skipping ``offset`` and returning at most
+        ``limit``.  The default calls ``fetch_page`` per page; sources with a database override it with one query."""
+        out: list[tuple[int, str]] = []
+        for no in range(first + offset, last + 1):
+            if len(out) >= limit:
+                break
+            text = self.fetch_page(book_id, no)
+            if text is not None:
+                out.append((no, text))
+        return out
+
     def book_page_offsets(self) -> dict[str, int] | None:
         """{book_id: first page_no}; None = derive it while reading the pages."""
         return None
@@ -443,6 +458,80 @@ table {t}
                     "min_page": r["min_page"], "sections": secs}
         finally:
             con.close()
+
+    # sections: a section covers start_page..end_page (database-wide numbers) of its book.  Legacy data can
+    # have empty or reversed ranges, or ranges outside the book; ``page_count`` is then 0 and pages are [].
+    @staticmethod
+    def _section_span(s, b) -> tuple[int, int] | None:
+        """The part of the section's range that lies inside its book, or None."""
+        if b is None or b["min_page"] is None or s["start_page"] is None or s["end_page"] is None:
+            return None
+        lo = max(s["start_page"], b["min_page"])
+        hi = s["end_page"] if not b["total_page"] else min(s["end_page"], b["min_page"] + b["total_page"] - 1)
+        return (lo, hi) if hi >= lo else None
+
+    @staticmethod
+    def _section_brief(r, min_page: int | None) -> dict[str, Any]:
+        d = {"id": str(r["id"]), "title": r["title"], "level": r["level"],
+             "start_page": r["start_page"], "end_page": r["end_page"]}
+        if min_page and r["start_page"] is not None:
+            d["start_local_page"] = r["start_page"] - min_page + 1
+        return d
+
+    def get_section(self, section_id: int) -> dict[str, Any] | None:
+        """One section: its range, its book, the pages it really covers, and the previous/next section of the
+        book in table-of-contents order (start_page, id).  Section ids are strings: some exceed 2**53."""
+        con = open_index(self.path, readonly=True)
+        try:
+            s = con.execute("SELECT * FROM sections WHERE id=?", (section_id,)).fetchone()
+            if not s:
+                return None
+            b = con.execute("SELECT * FROM books WHERE book_id=?", (s["book_id"],)).fetchone()
+            mp = b["min_page"] if b else None
+            out: dict[str, Any] = {"db": self.info.name, **self._section_brief(s, mp),
+                                   "book": {"id": s["book_id"], "title": b["title"] if b else None,
+                                            "meta": self._book_meta(b) if b else {}}}
+            span = self._section_span(s, b)
+            out["page_count"] = span[1] - span[0] + 1 if span else 0
+            if span:
+                out.update({"first_page": span[0], "last_page": span[1],
+                            "first_local_page": span[0] - mp + 1, "last_local_page": span[1] - mp + 1})
+            prev = nxt = None
+            if s["start_page"] is not None:
+                k = (s["book_id"], s["start_page"], s["start_page"], s["id"])
+                prev = con.execute("SELECT * FROM sections WHERE book_id=? AND (start_page<? OR (start_page=? AND id<?)) "
+                                   "ORDER BY start_page DESC, id DESC LIMIT 1", k).fetchone()
+                nxt = con.execute("SELECT * FROM sections WHERE book_id=? AND (start_page>? OR (start_page=? AND id>?)) "
+                                  "ORDER BY start_page, id LIMIT 1", k).fetchone()
+            out["prev"] = self._section_brief(prev, mp) if prev else None
+            out["next"] = self._section_brief(nxt, mp) if nxt else None
+            url = self._url("section", book_id=s["book_id"], section_id=s["id"])
+            if url:
+                out["url"] = url
+            return out
+        finally:
+            con.close()
+
+    def get_section_pages(self, section_id: int, offset: int, limit: int) -> dict[str, Any] | None:
+        con = open_index(self.path, readonly=True)
+        try:
+            s = con.execute("SELECT * FROM sections WHERE id=?", (section_id,)).fetchone()
+            b = con.execute("SELECT * FROM books WHERE book_id=?", (s["book_id"],)).fetchone() if s else None
+        finally:
+            con.close()
+        if not s:
+            return None
+        span = self._section_span(s, b)
+        rows = self.fetch_page_range(s["book_id"], span[0], span[1], offset, limit) if span else []
+        out: dict[str, Any] = {"db": self.info.name, "section_id": str(s["id"]), "book_id": s["book_id"],
+                               "page_count": span[1] - span[0] + 1 if span else 0, "offset": offset,
+                               "pages": [{"page_no": no, "local_page": no - b["min_page"] + 1, "text": t}
+                                         for no, t in rows]}
+        if self.info.license:
+            out["license"] = self.info.license
+        if self.info.attribution:
+            out["attribution"] = self.info.attribution
+        return out
 
     def get_page(self, book_id: str, page_no: int) -> dict[str, Any] | None:
         con = open_index(self.path, readonly=True)
